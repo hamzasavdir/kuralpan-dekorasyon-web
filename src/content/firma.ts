@@ -22,7 +22,7 @@ export const firma = {
   adres: { il: "İstanbul", ulke: "TR" },
   hizmetBolgesi: "İstanbul ve çevresi",
   // İstanbul dışı işler görüşmeyle; oradaki keşif her zaman ücretsiz değil.
-  istanbulDisi: "İstanbul dışındaki işleri karşılıklı görüşerek üstleniyoruz.",
+  istanbulDisi: "İstanbul dışındaki projeler için de görüşüyoruz.", // kullanıcı 2026-12-06: ana sayfa şeridi, SSS, iletişim
 } as const;
 
 export type Adim = { baslik: string; metin: string };
@@ -60,4 +60,5 @@ export const guvenMaddeleri: string[] = [
   "İstanbul ve çevresinde ücretsiz keşif, yazılı teklif",
   "İç mekan, dış cephe ve ticari alan tek ekipten",
   "İşi kendi işimiz gibi sahipleniyoruz",
+  "İstanbul dışındaki projeler için de görüşüyoruz",
 ];

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { Footer, Header, MobileCTA } from "@/components";
 import { jsonLdMetni, localBusinessJsonLd, varsayilanMetadata } from "@/lib/seo";
@@ -7,6 +7,9 @@ import "./globals.css";
 // latin-ext: Türkçe ğ/ş/ı için şart.
 const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin", "latin-ext"], display: "swap" });
 const inter = Inter({ variable: "--font-inter", subsets: ["latin", "latin-ext"], display: "swap" });
+
+// Site yalnız açık renk tasarlandı: Chrome'un otomatik karanlık modu renkleri ters çevirip logoyu kaybettiriyordu.
+export const viewport: Viewport = { colorScheme: "only light" };
 
 export const metadata: Metadata = {
   ...varsayilanMetadata,
