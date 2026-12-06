@@ -1,6 +1,7 @@
 import { Phone } from "lucide-react";
 import { firma } from "@/content/firma";
 import { Button } from "./Button";
+import { InstagramIkon } from "./InstagramIkon";
 import { Logo } from "./Logo";
 import { MasaustuNav, MobilMenu } from "./HeaderNav";
 import { kesifCta } from "./nav";
@@ -18,6 +19,7 @@ export function Header() {
       <div className="kapsayici flex h-(--header-h) items-center justify-between gap-6">
         <Logo />
         <MasaustuNav />
+        <div className="flex items-center gap-2 lg:gap-4">
         <div className="hidden items-center gap-4 lg:flex">
           <a
             href={firma.telefonHref}
@@ -30,7 +32,21 @@ export function Header() {
             {kesifCta.ad}
           </Button>
         </div>
+        {/* Instagram her boyutta görünür (kullanıcı 2026-12-06: "daha görünür bir yerde") */}
+        {firma.instagram && (
+          <a
+            href={firma.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram hesabımız"
+            title="Instagram"
+            className="grid size-10 place-items-center rounded-full text-gece-800 hover:bg-tas-100 hover:text-marka-700"
+          >
+            <InstagramIkon className="size-5" />
+          </a>
+        )}
         <MobilMenu logo={<Logo />} />
+        </div>
       </div>
     </header>
   );

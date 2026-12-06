@@ -2,6 +2,7 @@ import { MessageCircle, Phone } from "lucide-react";
 import type { ReactNode } from "react";
 import { firma } from "@/content/firma";
 import { Button } from "./Button";
+import { InstagramIkon } from "./InstagramIkon";
 import { kesifCta } from "./nav";
 
 /** Sayfa sonu eylem bandı: keşif + telefon + WhatsApp. */
@@ -24,6 +25,17 @@ export function CTABand({
             <div className="max-w-2xl">
               <h2 className="text-3xl font-bold text-white md:text-4xl">{baslik}</h2>
               <p className="mt-4 text-lg text-white/75">{metin}</p>
+              {firma.instagram && (
+                <a
+                  href={firma.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-6 inline-flex items-center gap-2 font-semibold text-white hover:text-marka-300"
+                >
+                  <InstagramIkon className="size-5" />
+                  Yaptığımız işleri Instagram'da izleyin: @{firma.instagram.split("/").filter(Boolean).pop()}
+                </a>
+              )}
             </div>
             <div className="flex shrink-0 flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
               <Button href={kesifCta.href} varyant="vurgu" boy="lg">
