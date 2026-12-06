@@ -27,10 +27,10 @@ export function Vitrin() {
   return (
     <>
       <Hero
-        ust="Ümraniye · Anadolu Yakası"
+        ust="Ümraniye merkezli · İstanbul ve çevresi"
         baslik={
           <>
-            Ümraniye ve Anadolu Yakası’nda <span className="text-marka-600">ev ve ofis tadilatı</span>
+            İstanbul ve çevresinde <span className="text-marka-600">ev ve ofis tadilatı</span>
           </>
         }
         metin="İç mekandan dış cepheye, çatıdan ticari alana kadar işi tek ekiple planlıyor, yazılı teklifle başlıyor, temiz teslim ediyoruz."

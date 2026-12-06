@@ -4,11 +4,14 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Menu, MessageCircle, Phone, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { firma } from "@/content/firma";
 import { Button } from "./Button";
 import { cn } from "./cn";
 import { anaMenu, kesifCta } from "./nav";
+
+const bos = () => () => {};
 
 function aktifMi(yol: string, href: string) {
   return yol === href || yol.startsWith(href);
@@ -46,6 +49,8 @@ export function MobilMenu({ logo }: { logo: ReactNode }) {
   const [acik, setAcik] = useState(false);
   const yol = usePathname() ?? "/";
   const azHareket = useReducedMotion();
+  // Sunucuda false, tarayıcıda true: portal hidrasyon uyuşmazlığı çıkarmaz.
+  const istemci = useSyncExternalStore(bos, () => true, () => false);
 
   // Sayfa değişince menüyü kapat.
   const [sonYol, setSonYol] = useState(yol);
@@ -79,6 +84,8 @@ export function MobilMenu({ logo }: { logo: ReactNode }) {
         <Menu className="size-6" aria-hidden />
       </button>
 
+      {/* Portal: header'daki backdrop-blur sabit paneli header kutusuna hapseder. */}
+      {istemci && createPortal(
       <AnimatePresence>
         {acik && (
           <motion.div
@@ -146,7 +153,9 @@ export function MobilMenu({ logo }: { logo: ReactNode }) {
             </div>
           </motion.div>
         )}
-      </AnimatePresence>
+      </AnimatePresence>,
+      document.body,
+      )}
     </div>
   );
 }

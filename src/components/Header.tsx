@@ -21,7 +21,7 @@ export function Header() {
         <div className="hidden items-center gap-4 lg:flex">
           <a
             href={firma.telefonHref}
-            className="flex items-center gap-2 text-sm font-semibold text-gece-800 hover:text-marka-700"
+            className="hidden items-center gap-2 text-sm font-semibold whitespace-nowrap text-gece-800 hover:text-marka-700 xl:flex"
           >
             <Phone className="size-4 text-marka-600" aria-hidden />
             {firma.telefon}

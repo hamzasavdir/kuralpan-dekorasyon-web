@@ -5,12 +5,11 @@ import type { Soru } from "./hizmetler";
 export const genelSss: Soru[] = [
   {
     soru: "Keşif için ücret alıyor musunuz?",
-    // TODO_KULLANICI: ücretsiz keşif teyidi.
-    cevap: "Hayır. Keşif ve yazılı teklif ücretsizdir. Formu doldurmanız ya da bizi aramanız yeterli; uygun gün ve saati birlikte belirleriz.",
+    cevap: "İstanbul ve çevresinde keşif ve yazılı teklif ücretsizdir. İstanbul dışındaki işlerde keşif koşullarını önceden görüşerek belirliyoruz. Formu doldurmanız ya da bizi aramanız yeterli; uygun gün ve saati birlikte belirleriz.",
   },
   {
     soru: "Hangi bölgelerde çalışıyorsunuz?",
-    cevap: "Ümraniye merkezliyiz ve ağırlıklı olarak İstanbul Anadolu Yakası'nda çalışıyoruz. Diğer bölgeler için işin kapsamına göre değerlendirme yapıyoruz.",
+    cevap: "Ümraniye merkezliyiz; önceliğimiz İstanbul ve çevresi. İstanbul dışındaki işleri de karşılıklı görüşerek üstleniyoruz.",
   },
   {
     soru: "Teklifte neler yer alıyor?",
@@ -23,6 +22,10 @@ export const genelSss: Soru[] = [
   {
     soru: "Malzemeyi siz mi alıyorsunuz, biz mi?",
     cevap: "İki yol da mümkün. Malzemeyi bizim tedarik etmemizi isteyebilir ya da kendiniz alabilirsiniz. İkinci durumda doğru miktar ve ölçü için listeyi sizinle paylaşıyoruz.",
+  },
+  {
+    soru: "Çalışma saatleriniz nedir?",
+    cevap: "Esnek çalışıyoruz; keşif ve görüşmeleri randevuyla, size uygun saatte planlıyoruz. Bizi arayabilir ya da WhatsApp'tan yazabilirsiniz.",
   },
   {
     soru: "İş sırasında ilerlemeyi nasıl takip ederim?",

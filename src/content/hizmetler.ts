@@ -1,6 +1,6 @@
 // 19 hizmet: hizmet detay sayfalarının tek içerik kaynağı (site/PLAN.md "Hizmet kataloğu").
 // Bütün metinler bu proje için yazıldı; başka siteden cümle, rakam veya yorum alınmadı (site/PLAN.md "Özgünlük").
-// teyit: false = kullanıcı bu hizmeti verdiğini henüz teyit etmedi (katalogdaki "?"); teyit gelmezse yayından önce çıkar.
+// teyit: true = kullanıcı bu hizmeti verdiğini henüz teyit etmedi (katalogdaki "?"); teyit gelmezse yayından önce çıkar.
 // Süreler genel bilgi olarak "çoğu zaman / keşifte netleşir" diliyle yazıldı; firma adına söz verilmedi.
 
 import type { Adim } from "./firma";
@@ -356,7 +356,7 @@ export const hizmetler: Hizmet[] = [
       { soru: "Pencere değişimi evde ne kadar kir yapar?", cevap: "Söküm sırasında toz kaçınılmazdır; çevreyi örtüyor ve iş bitince temizliyoruz. Bir pencerenin değişimi genellikle aynı gün tamamlanır." },
     ],
     ilgili: ["anahtar-teslim-tadilat", "zemin-kaplama", "dis-cephe-mantolama"],
-    teyit: false,
+    teyit: true,
   },
   {
     slug: "elektrik-tesisat",
@@ -390,7 +390,7 @@ export const hizmetler: Hizmet[] = [
       { soru: "Doğalgaz tesisatı yapıyor musunuz?", cevap: "Doğalgaz tesisatı yetkili firmalar tarafından yapılmalıdır. Tadilat takviminde bu işi yetkili firmayla koordine ediyoruz." },
     ],
     ilgili: ["banyo-yenileme", "mutfak-yenileme", "alci-asma-tavan"],
-    teyit: false,
+    teyit: true,
   },
 
   // ───────────── Dış cephe ve çatı ─────────────
@@ -459,7 +459,7 @@ export const hizmetler: Hizmet[] = [
       { soru: "Mantolamasız cepheye kaplama yapılır mı?", cevap: "Evet; ancak ısı yalıtımı da düşünülüyorsa iki işi birlikte planlamak iskele ve işçilikten tasarruf sağlar." },
     ],
     ilgili: ["dis-cephe-mantolama", "bina-ortak-alan", "balkon-teras"],
-    teyit: false,
+    teyit: true,
   },
   {
     slug: "cati-tadilati",
@@ -524,7 +524,7 @@ export const hizmetler: Hizmet[] = [
       { soru: "Seramiği sökmeden balkon yalıtımı yapılabilir mi?", cevap: "Bazı şeffaf ve sürme ürünler seramik üzerine uygulanabilir. Ancak su derin katmanlara ulaşmışsa sökerek yalıtmak daha kalıcıdır." },
     ],
     ilgili: ["balkon-teras", "cati-tadilati", "banyo-yenileme"],
-    teyit: false,
+    teyit: true,
   },
   {
     slug: "balkon-teras",
@@ -556,7 +556,7 @@ export const hizmetler: Hizmet[] = [
       { soru: "Balkonu kapatmak için izin gerekir mi?", cevap: "Balkon kapatma, binanın dış görünüşünü değiştirdiği için yönetim ve kat malikleri onayı ile belediye mevzuatına tabidir. Uygulamadan önce bu konuyu kontrol etmenizi öneriyoruz." },
     ],
     ilgili: ["su-yalitimi", "zemin-kaplama", "dis-cephe-boya-kaplama"],
-    teyit: false,
+    teyit: true,
   },
 
   // ───────────── Ticari alanlar ─────────────
@@ -688,7 +688,7 @@ export const hizmetler: Hizmet[] = [
       { soru: "Teklifi kat malikleri toplantısı için hazırlar mısınız?", cevap: "Evet. Kalemleri ayrı ayrı gösteren, karar vermeyi kolaylaştıran bir teklif hazırlıyoruz." },
     ],
     ilgili: ["dis-cephe-boya-kaplama", "boya-badana", "zemin-kaplama"],
-    teyit: false,
+    teyit: true,
   },
 ];
 

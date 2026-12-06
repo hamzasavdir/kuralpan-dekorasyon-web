@@ -20,8 +20,7 @@ Tek ana hedef: **ziyaretçiyi teklif/keşif talebine (form, telefon, WhatsApp) g
 - Çerez: yalnız gerekli çerez + (analitik eklenirse) onay; tek, düzgün çalışan banner.
 
 ## Hizmet kataloğu (kullanıcı 2026-12-06: "rakip sitedeki işlerin hepsini yapıyoruz, eksik varsa ekle, iç-dış cephe de")
-Kaynak: eski site + mytinsaatmimarlik.com hizmet listesi + eksikler. `?` = kullanıcı teyidi bekliyor (sitede kalır, teyit
-gelmezse yayından önce çıkarılır). Slug'lar URL'dir.
+Kaynak: eski site + mytinsaatmimarlik.com hizmet listesi + eksikler. Bütün hizmetler kullanıcı tarafından teyit edildi (2026-12-06). Slug'lar URL'dir.
 
 **İç mekan**
 1. `anahtar-teslim-tadilat` — A'dan Z'ye komple ev/daire tadilatı
@@ -32,21 +31,21 @@ gelmezse yayından önce çıkarılır). Slug'lar URL'dir.
 6. `alci-asma-tavan` — alçı, alçıpan bölme, asma tavan, kartonpiyer, gizli ışık
 7. `zemin-kaplama` — parke, laminat, seramik/fayans, epoksi
 8. `dekoratif-uygulamalar` — duvar kağıdı, TV ünitesi, lambiri, duvar paneli
-9. `kapi-pencere` — iç kapı, PVC/alüminyum doğrama ?
-10. `elektrik-tesisat` — elektrik + aydınlatma, sıhhi tesisat (su/gider) ?
+9. `kapi-pencere` — iç kapı, PVC/alüminyum doğrama
+10. `elektrik-tesisat` — elektrik + aydınlatma, sıhhi tesisat (su/gider)
 
 **Dış cephe ve çatı**
 11. `dis-cephe-mantolama` — ısı yalıtımı (mantolama)
-12. `dis-cephe-boya-kaplama` — dış cephe boya, kompozit/taş/siding kaplama ?
+12. `dis-cephe-boya-kaplama` — dış cephe boya, kompozit/taş/siding kaplama
 13. `cati-tadilati` — kiremit, oluk, çatı su yalıtımı
-14. `su-yalitimi` — balkon, teras, bodrum su yalıtımı ?
-15. `balkon-teras` — balkon/teras yenileme ?
+14. `su-yalitimi` — balkon, teras, bodrum su yalıtımı
+15. `balkon-teras` — balkon/teras yenileme
 
 **Ticari alanlar**
 16. `ofis-tadilati`
 17. `magaza-eczane-tadilati` — dükkan, eczane, kafe, klinik
 18. `fabrika-depo-tadilati`
-19. `bina-ortak-alan` — apartman girişi, merdiven, site ortak alanları ?
+19. `bina-ortak-alan` — apartman girişi, merdiven, site ortak alanları
 
 ## Sayfalar (URL'ler kök domaine göre, `.php` yok)
 `/` · `/hakkimizda` · `/hizmetler` (3 kategori) · `/hizmetler/<slug>` (yukarıdaki 19) · `/projeler` · `/sss` ·

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { Footer, Header, MobileCTA } from "@/components";
 import { jsonLdMetni, localBusinessJsonLd, varsayilanMetadata } from "@/lib/seo";
@@ -7,7 +8,16 @@ import "./globals.css";
 const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin", "latin-ext"], display: "swap" });
 const inter = Inter({ variable: "--font-inter", subsets: ["latin", "latin-ext"], display: "swap" });
 
-export const metadata = varsayilanMetadata;
+export const metadata: Metadata = {
+  ...varsayilanMetadata,
+  icons: {
+    icon: [
+      { url: "/img/favicon.svg", type: "image/svg+xml" },
+      { url: "/img/favicon.ico", sizes: "32x32" },
+    ],
+    apple: "/img/apple-touch-icon.png",
+  },
+};
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

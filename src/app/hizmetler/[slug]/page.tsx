@@ -4,7 +4,9 @@ import { CTABand, FAQ, ProcessSteps, SayfaBasligi, Section, ServiceCard, Button 
 import { firma } from "@/content/firma";
 import { hizmetBul, hizmetler, kategoriler } from "@/content/hizmetler";
 import { sayfaMetadata } from "@/lib/seo";
+import { gorsel } from "../../gorsel";
 import { hizmetIkonlari } from "../ikonlar";
+import { Resim } from "@/components";
 
 // Yalnız 19 hizmet üretilir; başka slug 404 (statik export dynamicParams: true desteklemez).
 export const dynamicParams = false;
@@ -15,7 +17,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/hizmetler/[slug]">) {
   const h = hizmetBul((await params).slug)!;
-  return sayfaMetadata({ baslik: `${h.ad} | Ümraniye ve Anadolu Yakası`, aciklama: h.ozet, yol: `/hizmetler/${h.slug}` });
+  return sayfaMetadata({ baslik: `${h.ad} | Ümraniye, İstanbul`, aciklama: h.ozet, yol: `/hizmetler/${h.slug}`, gorsel: gorsel(h.slug)?.src });
 }
 
 export default async function HizmetDetay({ params }: PageProps<"/hizmetler/[slug]">) {
@@ -23,6 +25,7 @@ export default async function HizmetDetay({ params }: PageProps<"/hizmetler/[slu
   if (!h) notFound();
   const kategori = kategoriler.find((k) => k.id === h.kategori)!;
   const ilgili = h.ilgili.map((s) => hizmetBul(s)!);
+  const foto = gorsel(h.slug);
 
   return (
     <>
@@ -55,6 +58,13 @@ export default async function HizmetDetay({ params }: PageProps<"/hizmetler/[slu
               ))}
             </ul>
           </div>
+          <div className="grid h-fit gap-6">
+          {foto && (
+            <figure>
+              <Resim gorsel={foto} sizes="(min-width: 1024px) 40vw, 100vw" className="aspect-[4/3] w-full rounded-kart" />
+              <figcaption className="mt-2 text-xs text-tas-600">Temsilî görsel</figcaption>
+            </figure>
+          )}
           <aside className="h-fit rounded-kart border border-tas-200 bg-tas-50 p-6">
             <h2 className="text-xl font-bold">Fiyatı neler belirler?</h2>
             <p className="mt-2 text-tas-700">Kesin fiyatı keşiften sonra yazılı olarak veriyoruz. Fiyatı en çok şunlar etkiler:</p>
@@ -64,6 +74,7 @@ export default async function HizmetDetay({ params }: PageProps<"/hizmetler/[slu
               ))}
             </ul>
           </aside>
+          </div>
         </div>
       </Section>
 
@@ -78,7 +89,7 @@ export default async function HizmetDetay({ params }: PageProps<"/hizmetler/[slu
       <Section ust="İlgili hizmetler" baslik="Bunlar da ilginizi çekebilir">
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {ilgili.map((i) => (
-            <ServiceCard key={i.slug} href={`/hizmetler/${i.slug}/`} baslik={i.ad} ozet={i.ozet} ikon={hizmetIkonlari[i.slug]} />
+            <ServiceCard key={i.slug} href={`/hizmetler/${i.slug}/`} baslik={i.ad} ozet={i.ozet} ikon={hizmetIkonlari[i.slug]} gorsel={gorsel(i.slug)} />
           ))}
         </div>
       </Section>

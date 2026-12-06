@@ -2,6 +2,7 @@ import { CTABand, ProcessSteps, Reveal, SayfaBasligi, Section, ServiceCard } fro
 import { calismaSureci } from "@/content/firma";
 import { kategoriHizmetleri, kategoriler } from "@/content/hizmetler";
 import { sayfaMetadata } from "@/lib/seo";
+import { gorsel } from "../gorsel";
 import { hizmetIkonlari } from "./ikonlar";
 
 export const metadata = sayfaMetadata({
@@ -24,7 +25,7 @@ export default function Hizmetler() {
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {kategoriHizmetleri(k.id).map((h, i) => (
               <Reveal key={h.slug} gecikme={Math.min(i * 0.06, 0.3)}>
-                <ServiceCard href={`/hizmetler/${h.slug}/`} baslik={h.ad} ozet={h.ozet} ikon={hizmetIkonlari[h.slug]} />
+                <ServiceCard href={`/hizmetler/${h.slug}/`} baslik={h.ad} ozet={h.ozet} ikon={hizmetIkonlari[h.slug]} gorsel={gorsel(h.slug)} />
               </Reveal>
             ))}
           </div>

@@ -4,14 +4,17 @@ import { calismaSureci, firma, guvenMaddeleri } from "@/content/firma";
 import { hizmetler, kategoriler } from "@/content/hizmetler";
 import { genelSss } from "@/content/sss";
 import { sayfaMetadata } from "@/lib/seo";
+import { gorsel } from "./gorsel";
 import { hizmetIkonlari } from "./hizmetler/ikonlar";
 
-export const metadata = sayfaMetadata({
-  baslik: "Ümraniye ve Anadolu Yakası'nda ev ve iş yeri tadilatı",
+const temel = sayfaMetadata({
+  baslik: "Kuralpan Dekorasyon | Ümraniye ve İstanbul'da ev ve iş yeri tadilatı",
   aciklama:
-    "Anahtar teslim ev tadilatı, mutfak ve banyo yenileme, dış cephe, çatı ve ticari alan tadilatı. Ümraniye merkezli Kuralpan Dekorasyon'dan ücretsiz keşif ve yazılı teklif.",
+    "Anahtar teslim ev tadilatı, mutfak ve banyo yenileme, dış cephe, çatı ve ticari alan tadilatı. 2007'den beri Ümraniye merkezli Kuralpan Dekorasyon'dan keşif ve yazılı teklif.",
   yol: "/",
 });
+// Ana sayfa başlığı marka ile başlar; kök şablon ("%s | Kuralpan Dekorasyon") burada uygulanmaz.
+export const metadata = { ...temel, title: { absolute: temel.title as string } };
 
 // Ana sayfada öne çıkan hizmetler (her kategoriden en çok aranan işler).
 const oneCikan = [
@@ -28,10 +31,11 @@ export default function Home() {
   return (
     <>
       <Hero
-        ust="Ümraniye · Anadolu Yakası"
+        ust="Ümraniye merkezli · İstanbul ve çevresi"
         baslik="Ev ve iş yeriniz için planlı, temiz ve zamanında tadilat"
         metin="İç mekan yenilemeden dış cephe ve çatıya, ofisten dükkâna kadar işi keşiften teslime tek ekip olarak yürütüyoruz."
         maddeler={guvenMaddeleri}
+        gorsel={gorsel("hero")}
       />
 
       <TrustStrip maddeler={kategoriler.map((k) => k.ad)} />
@@ -49,7 +53,7 @@ export default function Home() {
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {kartlar.map((h, i) => (
             <Reveal key={h.slug} gecikme={Math.min(i * 0.06, 0.3)}>
-              <ServiceCard href={`/hizmetler/${h.slug}/`} baslik={h.ad} ozet={h.ozet} ikon={hizmetIkonlari[h.slug]} />
+              <ServiceCard href={`/hizmetler/${h.slug}/`} baslik={h.ad} ozet={h.ozet} ikon={hizmetIkonlari[h.slug]} gorsel={gorsel(h.slug)} />
             </Reveal>
           ))}
         </div>

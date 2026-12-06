@@ -1,7 +1,7 @@
 // SEO yardımcıları (M4): site adresi, sayfa metadata'sı, LocalBusiness JSON-LD, sitemap ve robots.
 // Firma bilgisi tek kaynaktan (content/firma.ts) gelir; JSON-LD, iletişim sayfası ve GBP aynı bilgiyi gösterir.
 import type { Metadata, MetadataRoute } from "next";
-import { firma } from "@/content/firma";
+import { bilinir, firma } from "@/content/firma";
 
 // shortcut: alan adı henüz alınmadı; alınınca buradaki varsayılanı değiştirin ya da derlemede SITE_URL verin.
 export const SITE_URL = (process.env.SITE_URL ?? "https://www.kuralpandekorasyon.com").replace(/\/+$/, "");
@@ -12,13 +12,12 @@ export function yolUrl(yol: string): string {
   return SITE_URL + (temiz === "/" ? "/" : temiz + "/");
 }
 
-const VARSAYILAN_ACIKLAMA =
-  "Ümraniye merkezli Kuralpan Dekorasyon: anahtar teslim ev tadilatı, iç mekan, dış cephe, çatı ve ticari alan yenileme. Ücretsiz keşif ve yazılı teklif.";
+const VARSAYILAN_ACIKLAMA = `${firma.adres.ilce} merkezli ${firma.ad}, ${firma.kurulusYili}'den beri ${firma.hizmetBolgesi}nde anahtar teslim tadilat, iç mekan, dış cephe, çatı ve ticari alan yenileme yapar. Ücretsiz keşif ve yazılı teklif.`;
 
 // layout.tsx için kök metadata.
 export const varsayilanMetadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: `${firma.ad} | Ümraniye ve Anadolu Yakası tadilat`, template: `%s | ${firma.ad}` },
+  title: { default: `${firma.ad} | ${firma.adres.il} ev ve iş yeri tadilatı`, template: `%s | ${firma.ad}` },
   description: VARSAYILAN_ACIKLAMA,
   applicationName: firma.ad,
   openGraph: { type: "website", locale: "tr_TR", siteName: firma.ad, url: yolUrl("/") },
@@ -51,8 +50,10 @@ export function sayfaMetadata({ baslik, aciklama, yol, gorsel }: SayfaSeo): Meta
   };
 }
 
-// schema.org GeneralContractor (LocalBusiness alt türü). Doğrulanmamış bilgi (posta kodu, çalışma saati, puan) yok.
+// schema.org GeneralContractor (LocalBusiness alt türü). Doğrulanmamış bilgi (posta kodu, puan) yok;
+// çalışma saati esnek olduğu için openingHours verilmez. TODO_KULLANICI değerleri atlanır.
 export function localBusinessJsonLd() {
+  const varsa = (v: string) => (bilinir(v) ? v : undefined); // undefined alanlar JSON'a yazılmaz
   return {
     "@context": "https://schema.org",
     "@type": "GeneralContractor",
@@ -60,18 +61,19 @@ export function localBusinessJsonLd() {
     name: firma.ad,
     description: VARSAYILAN_ACIKLAMA,
     url: yolUrl("/"),
-    telephone: firma.telefonHref.replace("tel:", ""),
-    email: firma.email,
+    telephone: varsa(firma.telefonHref.replace("tel:", "")),
+    email: varsa(firma.email),
+    foundingDate: varsa(firma.kurulusYili),
+    founder: bilinir(firma.kurucu) ? { "@type": "Person", name: firma.kurucu } : undefined,
     address: {
       "@type": "PostalAddress",
-      streetAddress: firma.adres.sokak,
+      streetAddress: varsa(firma.adres.sokak),
       addressLocality: firma.adres.ilce,
       addressRegion: firma.adres.il,
       addressCountry: firma.adres.ulke,
     },
-    areaServed: firma.ilceler
-      .filter((i) => i !== "Diğer")
-      .map((i) => ({ "@type": "AdministrativeArea", name: `${i}, İstanbul` })),
+    // shortcut: yalnız il; çevre iller (ör. Kocaeli) firma.ts'e liste olarak eklenince buraya eklenir.
+    areaServed: [{ "@type": "City", name: firma.adres.il }],
     hasMap: firma.haritaHref,
   };
 }

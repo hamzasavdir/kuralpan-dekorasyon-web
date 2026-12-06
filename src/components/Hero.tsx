@@ -18,7 +18,7 @@ export function Hero({
   gorsel,
   gorselNotu,
 }: {
-  /** Üst küçük satır, ör. "Ümraniye · Anadolu Yakası". */
+  /** Üst küçük satır, ör. "Ümraniye merkezli · İstanbul ve çevresi". */
   ust?: string;
   /** Tek h1. */
   baslik: ReactNode;
