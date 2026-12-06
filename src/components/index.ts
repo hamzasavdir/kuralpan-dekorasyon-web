@@ -6,6 +6,7 @@ export { FAQ } from "./FAQ";
 export { Footer } from "./Footer";
 export { Header } from "./Header";
 export { Hero } from "./Hero";
+export { InstagramIkon } from "./InstagramIkon";
 export { Logo } from "./Logo";
 export { MobileCTA } from "./MobileCTA";
 export { ProcessSteps } from "./ProcessSteps";

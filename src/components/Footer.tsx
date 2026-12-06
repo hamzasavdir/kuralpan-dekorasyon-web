@@ -1,6 +1,7 @@
 import { Mail, MessageCircle, Phone } from "lucide-react";
 import Link from "next/link";
 import { firma } from "@/content/firma";
+import { InstagramIkon } from "./InstagramIkon";
 import { Logo } from "./Logo";
 import { anaMenu, yasalMenu } from "./nav";
 
@@ -50,6 +51,14 @@ export function Footer() {
                 {firma.email}
               </a>
             </li>
+            {firma.instagram && (
+              <li>
+                <a href={firma.instagram} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:text-white">
+                  <InstagramIkon className="size-4 shrink-0 text-marka-300" />
+                  Instagram'da takip edin
+                </a>
+              </li>
+            )}
           </ul>
         </div>
       </div>

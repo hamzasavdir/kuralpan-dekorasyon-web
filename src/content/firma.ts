@@ -13,7 +13,8 @@ export const firma = {
   unvan: "İbrahim Sav – Kuralpan Dekorasyon (şahıs şirketi)" as string,
   kurulusYili: "2007" as string,
   calismaSaatleri: "Esnek çalışma saatleri — arayın veya WhatsApp'tan yazın" as string,
-  instagram: "" as string, // kullanıcı kararı bekliyor; boşken gösterilmez
+  // Kullanıcı adı değişirse yalnız burası değişir (kullanıcı 2026-12-06: ad henüz düzenlenmedi). Boşken gösterilmez.
+  instagram: "https://www.instagram.com/dekorasyon_kuralpan/" as string,
   kisaTanim: "İç mekan, dış cephe ve ticari alan tadilatı",
   telefon: "+90 533 466 02 18",
   telefonHref: "tel:+905334660218",

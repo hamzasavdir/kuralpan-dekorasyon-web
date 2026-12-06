@@ -74,6 +74,7 @@ export function localBusinessJsonLd() {
     address: { "@type": "PostalAddress", addressLocality: IL, addressCountry: firma.adres.ulke },
     // shortcut: yalnız il; çevre iller (ör. Kocaeli) firma.ts'e liste olarak eklenince buraya eklenir.
     areaServed: [{ "@type": "City", name: IL }],
+    sameAs: firma.instagram ? [firma.instagram] : undefined,
   };
 }
 

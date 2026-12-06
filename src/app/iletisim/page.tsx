@@ -1,5 +1,5 @@
 import { Mail, MapPin, MessageCircle, Phone, Clock } from "lucide-react";
-import { SayfaBasligi, Section } from "@/components";
+import { InstagramIkon, SayfaBasligi, Section } from "@/components";
 import { bilinir, firma } from "@/content/firma";
 import { sayfaMetadata } from "@/lib/seo";
 import { IletisimFormu } from "./IletisimFormu";
@@ -15,6 +15,9 @@ export default function Iletisim() {
     { ikon: Phone, ad: "Telefon", deger: firma.telefon, href: firma.telefonHref },
     { ikon: MessageCircle, ad: "WhatsApp", deger: firma.telefon, href: firma.whatsappHref },
     { ikon: Mail, ad: "E-posta", deger: firma.email, href: `mailto:${firma.email}` },
+    ...(firma.instagram
+      ? [{ ikon: InstagramIkon, ad: "Instagram", deger: "@" + firma.instagram.split("/").filter(Boolean).pop(), href: firma.instagram }]
+      : []),
     { ikon: MapPin, ad: "Konum", deger: `${firma.adres.il} (randevuyla, yerinde keşif)` },
     ...(bilinir(firma.calismaSaatleri) ? [{ ikon: Clock, ad: "Çalışma saatleri", deger: firma.calismaSaatleri }] : []),
   ];
