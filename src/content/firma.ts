@@ -8,9 +8,9 @@ export const bilinir = (v: string) => v !== TODO_KULLANICI;
 export const firma = {
   ad: "Kuralpan Dekorasyon",
   sirketTuru: "Şahıs şirketi",
-  kurucu: "İbrahim Sav",
+  kurucu: "İbrahim Savdır",
   // KVKK veri sorumlusu satırı (şahıs şirketi: gerçek kişi + işletme adı).
-  unvan: "İbrahim Sav – Kuralpan Dekorasyon (şahıs şirketi)" as string,
+  unvan: "İbrahim Savdır – Kuralpan Dekorasyon (şahıs şirketi)" as string,
   kurulusYili: "2007" as string,
   calismaSaatleri: "Esnek çalışma saatleri — arayın veya WhatsApp'tan yazın" as string,
   // Kullanıcı adı değişirse yalnız burası değişir (kullanıcı 2026-12-06: ad henüz düzenlenmedi). Boşken gösterilmez.

@@ -7,7 +7,7 @@ import { sayfaMetadata } from "@/lib/seo";
 export const metadata = sayfaMetadata({
   baslik: "Hakkımızda",
   aciklama:
-    "2007'de İbrahim Sav'ın kurduğu Kuralpan Dekorasyon, İstanbul'da çalışan bir tadilat firmasıdır. İç mekan, dış cephe ve ticari alan işlerini kendi işi gibi sahiplenerek yürütür.",
+    "2007'de İbrahim Savdır'ın kurduğu Kuralpan Dekorasyon, İstanbul'da çalışan bir tadilat firmasıdır. İç mekan, dış cephe ve ticari alan işlerini kendi işi gibi sahiplenerek yürütür.",
   yol: "/hakkimizda",
 });
 
