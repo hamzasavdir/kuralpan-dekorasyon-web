@@ -20,32 +20,32 @@ export function Header() {
         <Logo />
         <MasaustuNav />
         <div className="flex items-center gap-2 lg:gap-4">
-        <div className="hidden items-center gap-4 lg:flex">
-          <a
-            href={firma.telefonHref}
-            className="hidden items-center gap-2 text-sm font-semibold whitespace-nowrap text-gece-800 hover:text-marka-700 xl:flex"
-          >
-            <Phone className="size-4 text-marka-600" aria-hidden />
-            {firma.telefon}
-          </a>
-          <Button href={kesifCta.href} varyant="vurgu">
+          <div className="hidden items-center gap-4 lg:flex">
+            <a
+              href={firma.telefonHref}
+              className="hidden items-center gap-2 text-sm font-semibold whitespace-nowrap text-gece-800 hover:text-marka-700 xl:flex"
+            >
+              <Phone className="size-4 text-marka-600" aria-hidden />
+              {firma.telefon}
+            </a>
+          </div>
+          {/* Telefonun yanında yalnız Instagram logosu; mobilde menü düğmesinin yanında (kullanıcı 2026-12-06) */}
+          {firma.instagram && (
+            <a
+              href={firma.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram hesabımız"
+              title="Instagram"
+              className="grid size-10 place-items-center rounded-full text-gece-800 hover:bg-tas-100 hover:text-marka-700"
+            >
+              <InstagramIkon className="size-5" />
+            </a>
+          )}
+          <Button href={kesifCta.href} varyant="vurgu" className="hidden lg:inline-flex">
             {kesifCta.ad}
           </Button>
-        </div>
-        {/* Instagram her boyutta görünür (kullanıcı 2026-12-06: "daha görünür bir yerde") */}
-        {firma.instagram && (
-          <a
-            href={firma.instagram}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Instagram hesabımız"
-            title="Instagram"
-            className="grid size-10 place-items-center rounded-full text-gece-800 hover:bg-tas-100 hover:text-marka-700"
-          >
-            <InstagramIkon className="size-5" />
-          </a>
-        )}
-        <MobilMenu logo={<Logo />} />
+          <MobilMenu logo={<Logo />} />
         </div>
       </div>
     </header>

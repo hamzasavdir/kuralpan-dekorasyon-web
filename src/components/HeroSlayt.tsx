@@ -7,6 +7,7 @@ import { useState, type ReactNode } from "react";
 import { firma } from "@/content/firma";
 import { Button } from "./Button";
 import { cn } from "./cn";
+import { InstagramIkon } from "./InstagramIkon";
 import { kesifCta } from "./nav";
 import { Resim, type Gorsel } from "./Resim";
 
@@ -140,9 +141,24 @@ export function HeroSlayt({
                   {kesifCta.ad}
                   <ArrowRight className="size-5" aria-hidden />
                 </Button>
-                <Button href={firma.telefonHref} varyant="acik" boy="lg" ikon={<Phone className="size-5" aria-hidden />}>
-                  {firma.telefon}
-                </Button>
+                {/* Telefonun yanında yalnız Instagram logosu (kullanıcı 2026-12-06) */}
+                <div className="flex gap-3">
+                  <Button href={firma.telefonHref} varyant="acik" boy="lg" className="flex-1" ikon={<Phone className="size-5" aria-hidden />}>
+                    {firma.telefon}
+                  </Button>
+                  {firma.instagram && (
+                    <a
+                      href={firma.instagram}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Instagram hesabımız"
+                      title="Instagram"
+                      className="grid aspect-square shrink-0 place-items-center rounded-full border border-white/30 bg-white/5 px-3.5 text-white hover:bg-white/15"
+                    >
+                      <InstagramIkon className="size-5" />
+                    </a>
+                  )}
+                </div>
               </div>
             </div>
           </div>
