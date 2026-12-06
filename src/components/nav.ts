@@ -1,5 +1,6 @@
 // Ana menü: Header, Footer ve mobil menü aynı listeyi kullanır. Yollar sonda "/" ile (trailingSlash).
 export const anaMenu = [
+  { ad: "Ana Sayfa", href: "/" },
   { ad: "Hizmetler", href: "/hizmetler/" },
   { ad: "Projeler", href: "/projeler/" },
   { ad: "Hakkımızda", href: "/hakkimizda/" },

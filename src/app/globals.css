@@ -55,13 +55,18 @@
 }
 
 :root {
-  color-scheme: light;
+  /* "light dark": kullanıcının Chrome'u otomatik karartmayı (Auto Dark Mode) bu sayfada uygulamaz (yalnız "light"
+     iken uyguluyor). Site yine her zaman açık: renkler aşağıda ve @layer base'de açıkça verilir. */
+  color-scheme: light dark;
   /* Sabit header yüksekliği: çapa bağlantıları başlığın altında kalmasın. */
   --header-h: 4.5rem;
 }
 
 html {
   scroll-padding-top: calc(var(--header-h) + 1rem);
+  background: var(--color-tas-50);
+  /* İşletim sistemi karanlıkken kaydırma çubuğu koyu çıkmasın. */
+  scrollbar-color: var(--color-tas-300) var(--color-tas-100);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -94,6 +99,24 @@ html {
 
   p {
     text-wrap: pretty;
+  }
+
+  /* Yerel form denetimleri (input, select, checkbox, takvim) karanlık sistemde de açık kalsın. */
+  input,
+  select,
+  textarea,
+  button {
+    color-scheme: light;
+  }
+  input:not([type="checkbox"], [type="radio"], [type="submit"], [type="button"]),
+  select,
+  textarea {
+    background-color: white;
+    color: var(--color-gece-900);
+  }
+  input[type="checkbox"],
+  input[type="radio"] {
+    accent-color: var(--color-marka-600);
   }
 
   :focus-visible {

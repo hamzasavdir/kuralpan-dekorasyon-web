@@ -8,8 +8,9 @@ import "./globals.css";
 const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin", "latin-ext"], display: "swap" });
 const inter = Inter({ variable: "--font-inter", subsets: ["latin", "latin-ext"], display: "swap" });
 
-// Site yalnız açık renk tasarlandı: Chrome'un otomatik karanlık modu renkleri ters çevirip logoyu kaybettiriyordu.
-export const viewport: Viewport = { colorScheme: "only light" };
+// "light dark": Chrome otomatik karanlık modu yalnız karanlığı desteklemeyen sayfalara uygular ("only light" yetmedi,
+// kullanıcının Chrome.unda denendi). Sayfa yine açık renk çizilir; form/kaydırma çubuğu renkleri globals.css.te sabit.
+export const viewport: Viewport = { colorScheme: "light dark" };
 
 export const metadata: Metadata = {
   ...varsayilanMetadata,

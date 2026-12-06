@@ -14,7 +14,7 @@ import { anaMenu, kesifCta } from "./nav";
 const bos = () => () => {};
 
 function aktifMi(yol: string, href: string) {
-  return yol === href || yol.startsWith(href);
+  return href === "/" ? yol === "/" : yol.startsWith(href);
 }
 
 export function MasaustuNav() {
@@ -113,11 +113,6 @@ export function MobilMenu({ logo }: { logo: ReactNode }) {
             </div>
             <nav aria-label="Mobil menü" className="kapsayici flex-1 overflow-y-auto py-4">
               <ul className="divide-y divide-tas-200">
-                <li>
-                  <Link href="/" className="block py-4 font-baslik text-xl font-semibold text-gece-900">
-                    Ana sayfa
-                  </Link>
-                </li>
                 {anaMenu.map((m) => (
                   <li key={m.href}>
                     <Link
