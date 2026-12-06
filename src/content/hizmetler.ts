@@ -564,14 +564,14 @@ export const hizmetler: Hizmet[] = [
     slug: "ofis-tadilati",
     kategori: "ticari",
     ad: "Ofis Tadilatı",
-    ozet: "Çalışma düzenini aksatmadan ofisinizi bölme, zemin, aydınlatma ve kablolama ile yeniden düzenliyoruz.",
+    ozet: "Çalışma düzenini aksatmadan ofisinizi bölme, zemin, aydınlatma ve elektrikle yeniden düzenliyoruz.",
     giris:
       "Ofiste tadilat, işin durması demek olmamalı. Çalışmayı mesai dışına ya da bölüm bölüm ilerleyecek şekilde planlıyor, gürültülü işleri önceden haber veriyoruz. Ortaya çıkan alan hem çalışanlar hem de ziyaretçiler için daha düzenli olur.",
     kapsam: [
       "Alçıpan ve cam bölme sistemleri",
       "Asma tavan ve ofis aydınlatması",
       "Zemin kaplama",
-      "Data, priz ve elektrik altyapısı",
+      "Priz ve elektrik altyapısı",
       "Boya ve kurumsal renk uygulamaları",
       "Mutfak ve ıslak hacim yenileme",
     ],
@@ -584,7 +584,7 @@ export const hizmetler: Hizmet[] = [
     fiyatEtkenleri: [
       "Ofisin metrekaresi",
       "Bölme sistemi türü",
-      "Elektrik ve data altyapısı ihtiyacı",
+      "Elektrik altyapısı ihtiyacı",
       "Mesai dışı çalışma gerekliliği",
     ],
     sss: [
@@ -605,7 +605,7 @@ export const hizmetler: Hizmet[] = [
       "Raf, tezgâh ve teşhir alanları",
       "Ürün ve vitrin aydınlatması",
       "Zemin, tavan ve duvar yenileme",
-      "Elektrik, data ve kamera altyapısı",
+      "Elektrik altyapısı",
       "Kafe ve kliniklerde ıslak hacim düzenlemesi",
     ],
     surec: [
