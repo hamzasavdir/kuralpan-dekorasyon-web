@@ -6,7 +6,7 @@ import { IletisimFormu } from "./IletisimFormu";
 
 export const metadata = sayfaMetadata({
   baslik: "İletişim ve ücretsiz keşif",
-  aciklama: `Kuralpan Dekorasyon ile iletişime geçin: ${firma.telefon}, WhatsApp ve e-posta. Ümraniye ofisimiz, keşif ve teklif talep formu.`,
+  aciklama: `Kuralpan Dekorasyon ile iletişime geçin: ${firma.telefon}, WhatsApp ve e-posta. Keşif ve teklif talep formu.`,
   yol: "/iletisim",
 });
 
@@ -15,7 +15,7 @@ export default function Iletisim() {
     { ikon: Phone, ad: "Telefon", deger: firma.telefon, href: firma.telefonHref },
     { ikon: MessageCircle, ad: "WhatsApp", deger: firma.telefon, href: firma.whatsappHref },
     { ikon: Mail, ad: "E-posta", deger: firma.email, href: `mailto:${firma.email}` },
-    { ikon: MapPin, ad: "Adres", deger: firma.adres.tamami, href: firma.haritaHref },
+    { ikon: MapPin, ad: "Konum", deger: `${firma.adres.il} (randevuyla, yerinde keşif)` },
     ...(bilinir(firma.calismaSaatleri) ? [{ ikon: Clock, ad: "Çalışma saatleri", deger: firma.calismaSaatleri }] : []),
   ];
   return (

@@ -7,7 +7,7 @@ import { sayfaMetadata } from "@/lib/seo";
 export const metadata = sayfaMetadata({
   baslik: "Hakkımızda",
   aciklama:
-    "2007'de İbrahim Sav'ın kurduğu Kuralpan Dekorasyon, Ümraniye merkezli bir tadilat firmasıdır. İç mekan, dış cephe ve ticari alan işlerini kendi işi gibi sahiplenerek yürütür.",
+    "2007'de İbrahim Sav'ın kurduğu Kuralpan Dekorasyon, İstanbul'da çalışan bir tadilat firmasıdır. İç mekan, dış cephe ve ticari alan işlerini kendi işi gibi sahiplenerek yürütür.",
   yol: "/hakkimizda",
 });
 
@@ -36,15 +36,15 @@ export default function Hakkimizda() {
     <>
       <SayfaBasligi
         baslik="Hakkımızda"
-        giris={`${firma.ad}, ${firma.kurulusYili} yılından beri ${firma.adres.ilce} merkezli bir tadilat ve dekorasyon firmasıdır. ${fark}`}
+        giris={`${firma.ad}, ${firma.kurulusYili} yılından beri ${firma.adres.il}'da çalışan bir tadilat ve dekorasyon firmasıdır. ${fark}`}
         yol={[{ ad: "Hakkımızda" }]}
       />
 
       <Section ton="beyaz" ust="Hikayemiz" baslik="Sahada başlayan bir yolculuk">
         <div className="max-w-3xl space-y-5 text-lg text-tas-800">
           <p>
-            Kuralpan Dekorasyon&apos;un hikayesi, kurucumuz {firma.kurucu}&apos;ın 1990&apos;ların sonunda sahada, ustaların yanında
-            başlayan yolculuğuna dayanır. On yıla yakın şantiyelerde, evlerde ve iş yerlerinde çalışarak işin her aşamasını
+            Kuralpan Dekorasyon&apos;un hikayesi, kurucumuz {firma.kurucu}&apos;ın 1990&apos;ların başında sahada, ustaların yanında
+            başlayan yolculuğuna dayanır. On beş yıla yakın şantiyelerde, evlerde ve iş yerlerinde çalışarak işin her aşamasını
             bizzat öğrendi: bir duvarın nasıl hazırlanması gerektiğini, bir banyonun neden yıllarca sorunsuz kaldığını, bir
             tadilatın neden söz verilen günde bitmediğini. {firma.kurulusYili}&apos;de bu birikimi kendi firmasına dönüştürdü.
           </p>
@@ -93,7 +93,7 @@ export default function Hakkimizda() {
           <Resim gorsel={gorsel("hakkimizda")!} sizes="(min-width: 1024px) 60vw, 100vw" className="mb-8 aspect-[21/9] w-full rounded-kart" />
         )}
         <p className="max-w-2xl text-lg text-tas-700">
-          Ofisimiz {firma.adres.tamami} adresindedir. Önceliğimiz {firma.hizmetBolgesi}. {firma.istanbulDisi}
+          Önceliğimiz {firma.hizmetBolgesi}. {firma.istanbulDisi}
         </p>
       </Section>
 

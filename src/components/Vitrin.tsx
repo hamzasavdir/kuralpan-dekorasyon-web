@@ -27,7 +27,7 @@ export function Vitrin() {
   return (
     <>
       <Hero
-        ust="Ümraniye merkezli · İstanbul ve çevresi"
+        ust="İstanbul ve çevresi"
         baslik={
           <>
             İstanbul ve çevresinde <span className="text-marka-600">ev ve ofis tadilatı</span>

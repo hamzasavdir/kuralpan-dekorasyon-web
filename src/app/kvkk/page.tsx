@@ -22,14 +22,14 @@ export default function Kvkk() {
         <div className="metin max-w-3xl space-y-6 text-tas-800 [&_h2]:mt-10 [&_h2]:text-2xl [&_h2]:font-bold [&_ul]:list-disc [&_ul]:space-y-1 [&_ul]:pl-6">
           <h2>Veri sorumlusu</h2>
           <p>
-            Veri sorumlusu: {sorumlu}. Adres: {firma.adres.tamami}. E-posta: {firma.email}. Telefon: {firma.telefon}.
+            Veri sorumlusu: {sorumlu}. E-posta: {firma.email}. Telefon: {firma.telefon}.
           </p>
 
           <h2>Hangi verileri işliyoruz?</h2>
           <p>İletişim formunu doldurduğunuzda ya da bizimle telefon, WhatsApp veya e-posta yoluyla iletişime geçtiğinizde:</p>
           <ul>
             <li>Kimlik bilgisi: adınız ve soyadınız</li>
-            <li>İletişim bilgisi: telefon numaranız, varsa e-posta adresiniz, ilçe bilginiz</li>
+            <li>İletişim bilgisi: telefon numaranız, varsa e-posta adresiniz, yazdığınız ilçe/semt bilgisi</li>
             <li>Talep bilgisi: yaptırmak istediğiniz işe dair yazdığınız açıklama</li>
             <li>İşlem güvenliği bilgisi: formun kötüye kullanımını önlemek için IP adresinizden türetilen ve geri çevrilemeyen bir özet, kısa süreliğine</li>
           </ul>
@@ -59,7 +59,7 @@ export default function Kvkk() {
           <h2>Haklarınız</h2>
           <p>Kanun&apos;un 11. maddesi uyarınca; verilerinizin işlenip işlenmediğini öğrenme, bilgi talep etme, düzeltilmesini veya silinmesini isteme, aktarıldığı kişileri öğrenme, işlemeye itiraz etme ve zarara uğramanız hâlinde tazminat talep etme haklarına sahipsiniz.</p>
           <p>
-            Başvurunuzu {firma.email} adresine e-posta ile ya da yukarıdaki adrese yazılı olarak iletebilirsiniz. Başvurular en geç 30 gün içinde ücretsiz olarak sonuçlandırılır.
+            Başvurunuzu {firma.email} adresine e-posta ile iletebilirsiniz. Başvurular en geç 30 gün içinde ücretsiz olarak sonuçlandırılır.
           </p>
         </div>
       </Section>

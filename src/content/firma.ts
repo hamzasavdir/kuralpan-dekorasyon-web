@@ -1,6 +1,6 @@
-// Firma bilgisi: tek kaynak. Ad/telefon/adres GBP, iletişim sayfası ve JSON-LD'de aynı olmalı (site/PLAN.md "SEO").
+// Firma bilgisi: tek kaynak. Ad/telefon/konum GBP, iletişim sayfası ve JSON-LD'de aynı olmalı (site/PLAN.md "SEO").
 // Kaynak: referans/firma_bilgileri.md (kullanıcı 2026-12-06). İş sayısı, garanti, ödeme koşulu sitede yok (kullanıcı).
-// TODO_KULLANICI: adres No (32 mi 34 mü), telefon ve e-posta teyit bekliyor; teyide kadar eski siteden gelen değerler.
+// Ev ofisi: ziyaret edilecek ofis yok → sokak adresi, ilçe ve harita yok; konum yalnız "İstanbul" (kullanıcı 2026-12-06).
 // Değer TODO_KULLANICI iken sayfalar o alanı göstermez (bkz. bilinir()).
 export const TODO_KULLANICI = "TODO_KULLANICI" as const;
 export const bilinir = (v: string) => v !== TODO_KULLANICI;
@@ -19,33 +19,10 @@ export const firma = {
   telefonHref: "tel:+905334660218",
   whatsappHref: "https://wa.me/905334660218",
   email: "kuralpandekorasyon@gmail.com",
-  adres: {
-    sokak: "Esenkent Mahallesi, Çetinemeç Caddesi, Yadigar Sokak No:32",
-    ilce: "Ümraniye",
-    il: "İstanbul",
-    ulke: "TR",
-    tamami: "Esenkent Mah. Çetinemeç Cad. Yadigar Sk. No:32, Ümraniye / İstanbul",
-  },
-  // Harita yalnız tıklanınca yüklenir (site/PLAN.md "Tasarım yönü").
-  haritaHref:
-    "https://www.google.com/maps/search/?api=1&query=Esenkent+Mah.+%C3%87etineme%C3%A7+Cad.+Yadigar+Sk.+No%3A32+%C3%9Cmraniye+%C4%B0stanbul",
+  adres: { il: "İstanbul", ulke: "TR" },
   hizmetBolgesi: "İstanbul ve çevresi",
   // İstanbul dışı işler görüşmeyle; oradaki keşif her zaman ücretsiz değil.
   istanbulDisi: "İstanbul dışındaki işleri karşılıklı görüşerek üstleniyoruz.",
-  ilceler: [
-    "Ümraniye",
-    "Ataşehir",
-    "Üsküdar",
-    "Kadıköy",
-    "Çekmeköy",
-    "Sancaktepe",
-    "Maltepe",
-    "Kartal",
-    "Beykoz",
-    "Sultanbeyli",
-    "Pendik",
-    "Diğer",
-  ],
 } as const;
 
 export type Adim = { baslik: string; metin: string };
@@ -79,7 +56,7 @@ export const fark = "İşi kendi işimiz gibi sahipleniyoruz.";
 
 // Güven şeridi: yalnız kullanıcının teyit ettiği bilgi.
 export const guvenMaddeleri: string[] = [
-  "2007'den beri, Ümraniye merkezli",
+  "2007'den beri İstanbul'da",
   "İstanbul ve çevresinde ücretsiz keşif, yazılı teklif",
   "İç mekan, dış cephe ve ticari alan tek ekipten",
   "İşi kendi işimiz gibi sahipleniyoruz",

@@ -9,7 +9,7 @@ export const genelSss: Soru[] = [
   },
   {
     soru: "Hangi bölgelerde çalışıyorsunuz?",
-    cevap: "Ümraniye merkezliyiz; önceliğimiz İstanbul ve çevresi. İstanbul dışındaki işleri de karşılıklı görüşerek üstleniyoruz.",
+    cevap: "Önceliğimiz İstanbul ve çevresi; İstanbul'un her ilçesinde çalışıyoruz. İstanbul dışındaki işleri de karşılıklı görüşerek üstleniyoruz.",
   },
   {
     soru: "Teklifte neler yer alıyor?",

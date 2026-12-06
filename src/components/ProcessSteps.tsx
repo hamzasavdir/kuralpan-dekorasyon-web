@@ -7,8 +7,8 @@ export function ProcessSteps({ adimlar }: { adimlar: readonly { baslik: string; 
       {adimlar.map((a, i) => (
         <li key={a.baslik}>
           <Reveal gecikme={i * 0.07} className="h-full">
-            <div className="relative h-full rounded-kart border border-tas-200 bg-white p-6 shadow-kart">
-              <span className="font-baslik text-sm font-bold tracking-wider text-marka-600">
+            <div className="relative h-full rounded-kart border border-tas-200 bg-white p-7 transition-colors duration-300 hover:border-gece-900">
+              <span className="font-baslik text-5xl font-extrabold tracking-tight text-marka-200">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <h3 className="mt-3 text-xl font-bold">{a.baslik}</h3>

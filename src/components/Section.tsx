@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Reveal } from "./Reveal";
 import { cn } from "./cn";
 
 type Ton = "acik" | "tas" | "beyaz" | "koyu";
@@ -38,33 +39,33 @@ export function Section({
 }) {
   const baslikVar = ust || baslik || giris;
   return (
-    <section id={id} className={cn("py-16 md:py-24", tonlar[ton], className)}>
+    <section id={id} className={cn("py-20 md:py-28", tonlar[ton], className)}>
       <div className="kapsayici">
         {baslikVar && (
-          <div
+          <Reveal
             className={cn(
               "mb-10 flex flex-col gap-6 md:mb-14",
               hizala === "orta" ? "items-center text-center" : "md:flex-row md:items-end md:justify-between",
             )}
           >
-            <div className={cn("max-w-2xl", hizala === "orta" && "mx-auto")}>
+            <div className={cn("max-w-3xl", hizala === "orta" && "mx-auto")}>
               {ust && (
                 <p
                   className={cn(
-                    "mb-3 text-sm font-semibold tracking-wider uppercase",
-                    ton === "koyu" ? "text-marka-300" : "text-marka-600",
+                    "mb-4 flex items-center gap-3 text-sm font-semibold tracking-[0.18em] uppercase before:h-px before:w-8 before:bg-current",
+                    ton === "koyu" ? "text-white/70" : "text-vurgu-600",
                   )}
                 >
                   {ust}
                 </p>
               )}
-              {baslik && <h2 className="text-3xl font-bold md:text-4xl">{baslik}</h2>}
+              {baslik && <h2 className="text-4xl font-extrabold tracking-[-0.03em] md:text-5xl lg:text-6xl">{baslik}</h2>}
               {giris && (
                 <p className={cn("mt-4 text-lg", ton === "koyu" ? "text-white/75" : "text-tas-700")}>{giris}</p>
               )}
             </div>
             {eylem && <div className="shrink-0">{eylem}</div>}
-          </div>
+          </Reveal>
         )}
         {children}
       </div>

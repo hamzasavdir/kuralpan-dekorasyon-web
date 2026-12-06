@@ -12,15 +12,21 @@ export function yolUrl(yol: string): string {
   return SITE_URL + (temiz === "/" ? "/" : temiz + "/");
 }
 
-const VARSAYILAN_ACIKLAMA = `${firma.adres.ilce} merkezli ${firma.ad}, ${firma.kurulusYili}'den beri ${firma.hizmetBolgesi}nde anahtar teslim tadilat, iç mekan, dış cephe, çatı ve ticari alan yenileme yapar. Ücretsiz keşif ve yazılı teklif.`;
+// Hizmet bölgesi işletmesi: ziyaret edilecek ofis yok, sokak adresi ve ilçe yazılmaz; İstanbul'un tamamı eşit (kullanıcı).
+const IL = firma.adres.il;
+
+const VARSAYILAN_ACIKLAMA = `${firma.ad}, ${firma.kurulusYili}'den beri ${firma.hizmetBolgesi}nde anahtar teslim tadilat, iç mekan, dış cephe, çatı ve ticari alan yenileme yapar. Ücretsiz keşif ve yazılı teklif.`;
+
+// Varsayılan paylaşım görseli (M3, 1200x630). Sayfa openGraph'ı kökü tamamen ezdiği için her sayfada açıkça verilir.
+const OG_GORSEL = { url: "/img/og.jpg", width: 1200, height: 630, alt: firma.ad };
 
 // layout.tsx için kök metadata.
 export const varsayilanMetadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: `${firma.ad} | ${firma.adres.il} ev ve iş yeri tadilatı`, template: `%s | ${firma.ad}` },
+  title: { default: `${firma.ad} | ${IL} ev ve iş yeri tadilatı`, template: `%s | ${firma.ad}` },
   description: VARSAYILAN_ACIKLAMA,
   applicationName: firma.ad,
-  openGraph: { type: "website", locale: "tr_TR", siteName: firma.ad, url: yolUrl("/") },
+  openGraph: { type: "website", locale: "tr_TR", siteName: firma.ad, url: yolUrl("/"), images: [OG_GORSEL] },
   formatDetection: { telephone: true },
 };
 
@@ -45,12 +51,12 @@ export function sayfaMetadata({ baslik, aciklama, yol, gorsel }: SayfaSeo): Meta
       title: baslik,
       description: aciklama,
       url,
-      ...(gorsel ? { images: [{ url: gorsel }] } : {}),
+      images: [gorsel ? { url: gorsel } : OG_GORSEL],
     },
   };
 }
 
-// schema.org GeneralContractor (LocalBusiness alt türü). Doğrulanmamış bilgi (posta kodu, puan) yok;
+// schema.org GeneralContractor (LocalBusiness alt türü). Sokak adresi, harita, posta kodu, puan yok;
 // çalışma saati esnek olduğu için openingHours verilmez. TODO_KULLANICI değerleri atlanır.
 export function localBusinessJsonLd() {
   const varsa = (v: string) => (bilinir(v) ? v : undefined); // undefined alanlar JSON'a yazılmaz
@@ -65,16 +71,9 @@ export function localBusinessJsonLd() {
     email: varsa(firma.email),
     foundingDate: varsa(firma.kurulusYili),
     founder: bilinir(firma.kurucu) ? { "@type": "Person", name: firma.kurucu } : undefined,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: varsa(firma.adres.sokak),
-      addressLocality: firma.adres.ilce,
-      addressRegion: firma.adres.il,
-      addressCountry: firma.adres.ulke,
-    },
+    address: { "@type": "PostalAddress", addressLocality: IL, addressCountry: firma.adres.ulke },
     // shortcut: yalnız il; çevre iller (ör. Kocaeli) firma.ts'e liste olarak eklenince buraya eklenir.
-    areaServed: [{ "@type": "City", name: firma.adres.il }],
-    hasMap: firma.haritaHref,
+    areaServed: [{ "@type": "City", name: IL }],
   };
 }
 

@@ -60,13 +60,15 @@ müşteri yorumu başka siteden alınmaz**; bütün metinler yeniden yazılır. 
 (ör. Google yorumları) eklenir. Rakip site yalnız hizmet listesi için kaynaktır.
 
 ## Tasarım yönü (UI UX Pro Max ile kesinleşecek)
-- Marka: logodaki mavi (`#1e6fd9` civarı) + koyu lacivert/antrasit + sıcak nötr (bej/taş). Başlık fontu karakterli
+- Marka (kullanıcı 2026-12-06, M1): ana renk **siyah/antrasit** + sıcak nötr; terrakota yalnız "Ücretsiz keşif"; logo
+  mavi olmak zorunda değil (antrasit). Başlık fontu karakterli
   sans (ör. "Plus Jakarta Sans"), metin "Inter"; Türkçe karakter desteği şart.
 - Ana sayfa akışı: hero (gerçek proje fotoğrafı; başlık hizmet + bölge + eylem, ör. "Ümraniye ve Anadolu Yakası'nda
   ev ve ofis tadilatı" + "Ücretsiz keşif talep et") → güven şeridi (yalnız doğrulanmış bilgi) → hizmet kartları →
   seçili projeler → süreç (4 adım) → SSS → CTA → footer. Önce/sonra kaydırıcı yalnız eşleşen gerçek fotoğraf varsa.
-- **Animasyon ölçülü (Codex 1):** motion yalnız birkaç küçük bileşende (kaydırınca belirme, kart hover, menü). İlk
-  sürümde yok: tam ekran zoom, sayaç animasyonu, kaydırınca çizilen çizgi, otomatik yüklenen harita (tıklayınca yüklenir).
+- **Hareketli, editoryal stil (kullanıcı 2026-12-06, M1; Codex 1'in "ölçülü" önerisini gevşetti):** Instagram örneği
+  (31–35. sn) gibi tam ekran fotoğraf slaytı hero, dev başlık, kayan şerit, fotoğraflı hizmet kartları, kaydırınca belirme.
+  `prefers-reduced-motion` açıksa animasyon kapanır; harita yok (ev ofisi).
 - Doğrulanmamış rakamlar (950+ proje, 25+ yıl, %100 memnuniyet) kullanıcı teyit etmeden yayımlanmaz.
 - Projeler: gerçek fotoğraf varsa 3–5 iş için kapsam + semt + sonuç; ilgili hizmet sayfasına bağlanır.
 - Sabit WhatsApp + telefon düğmesi (mobilde alt çubuk). Reklam panosu yok.

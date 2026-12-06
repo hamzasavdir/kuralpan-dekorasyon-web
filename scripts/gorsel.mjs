@@ -72,10 +72,10 @@ ico.writeUInt8(32, 6); ico.writeUInt8(32, 7); ico.writeUInt16LE(1, 10); ico.writ
 ico.writeUInt32LE(png32.length, 14); ico.writeUInt32LE(22, 18);
 writeFileSync(path.join(IMG, "favicon.ico"), Buffer.concat([ico, png32]));
 
-// OG görseli 1200x630: hero fotoğrafı + lacivert perde + beyaz logo (yazı fontu yok, logo çizgileri)
+// OG görseli 1200x630: hero fotoğrafı + antrasit perde + beyaz logo (yazı fontu yok, logo çizgileri)
 const logoBeyaz = await sharp(path.join(KAYNAK, "logo/logo-beyaz.svg")).resize({ width: 760 }).png().toBuffer();
 const lm = await sharp(logoBeyaz).metadata();
-const perde = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#121a27" stop-opacity=".92"/><stop offset="1" stop-color="#121a27" stop-opacity=".55"/></linearGradient></defs><rect width="1200" height="630" fill="url(#g)"/></svg>`);
+const perde = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#2e2c2a" stop-opacity=".92"/><stop offset="1" stop-color="#2e2c2a" stop-opacity=".55"/></linearGradient></defs><rect width="1200" height="630" fill="url(#g)"/></svg>`);
 await sharp(path.join(KAYNAK, "indirilen/hero.jpg")).rotate().resize(1200, 630, { fit: "cover" })
   .composite([{ input: perde }, { input: logoBeyaz, left: 80, top: Math.round((630 - lm.height) / 2) }])
   .jpeg({ quality: 82 }).toFile(path.join(IMG, "og.jpg"));

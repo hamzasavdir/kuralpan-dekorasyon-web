@@ -5,7 +5,10 @@ import { cn } from "./cn";
 
 // M3 yeni logoyu bu yola koyunca kendiliğinden kullanılır (derleme anında kontrol edilir).
 const LOGO_YOLU = "/img/logo.svg";
-const logoVar = existsSync(path.join(process.cwd(), "public", LOGO_YOLU));
+const LOGO_BEYAZ = "/img/logo-beyaz.svg"; // koyu zemin sürümü (M3)
+const var_ = (yol: string) => existsSync(path.join(process.cwd(), "public", yol));
+const logoVar = var_(LOGO_YOLU);
+const beyazVar = var_(LOGO_BEYAZ);
 
 /** Logo + ana sayfa bağlantısı. `ton="acik"`: koyu zemin üstünde beyaz. Sunucu bileşeni. */
 export function Logo({ ton = "koyu", className }: { ton?: "koyu" | "acik"; className?: string }) {
@@ -14,11 +17,11 @@ export function Logo({ ton = "koyu", className }: { ton?: "koyu" | "acik"; class
       {logoVar ? (
         // eslint-disable-next-line @next/next/no-img-element -- statik export, SVG
         <img
-          src={LOGO_YOLU}
+          src={ton === "acik" && beyazVar ? LOGO_BEYAZ : LOGO_YOLU}
           alt=""
           width={180}
           height={40}
-          className={cn("h-9 w-auto md:h-10", ton === "acik" && "brightness-0 invert")}
+          className={cn("h-9 w-auto md:h-10", ton === "acik" && !beyazVar && "brightness-0 invert")}
         />
       ) : (
         <Kelime ton={ton} />

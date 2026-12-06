@@ -17,7 +17,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/hizmetler/[slug]">) {
   const h = hizmetBul((await params).slug)!;
-  return sayfaMetadata({ baslik: `${h.ad} | Ümraniye, İstanbul`, aciklama: h.ozet, yol: `/hizmetler/${h.slug}`, gorsel: gorsel(h.slug)?.src });
+  return sayfaMetadata({ baslik: `${h.ad} | İstanbul`, aciklama: h.ozet, yol: `/hizmetler/${h.slug}`, gorsel: gorsel(h.slug)?.src });
 }
 
 export default async function HizmetDetay({ params }: PageProps<"/hizmetler/[slug]">) {

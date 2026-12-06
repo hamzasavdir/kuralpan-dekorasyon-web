@@ -1,4 +1,4 @@
-import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Mail, MessageCircle, Phone } from "lucide-react";
 import Link from "next/link";
 import { firma } from "@/content/firma";
 import { Logo } from "./Logo";
@@ -48,12 +48,6 @@ export function Footer() {
               <a href={`mailto:${firma.email}`} className="flex items-center gap-3 break-all hover:text-white">
                 <Mail className="size-4 shrink-0 text-marka-300" aria-hidden />
                 {firma.email}
-              </a>
-            </li>
-            <li>
-              <a href={firma.haritaHref} target="_blank" rel="noopener noreferrer" className="flex gap-3 hover:text-white">
-                <MapPin className="mt-1 size-4 shrink-0 text-marka-300" aria-hidden />
-                <span>{firma.adres.tamami}</span>
               </a>
             </li>
           </ul>

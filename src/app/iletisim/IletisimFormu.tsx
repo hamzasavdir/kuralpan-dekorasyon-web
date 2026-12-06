@@ -76,13 +76,8 @@ export function IletisimFormu() {
           <input name="telefon" type="tel" required inputMode="tel" autoComplete="tel" placeholder="05xx xxx xx xx" pattern="[0-9 +()\-]{10,20}" className={girdi} aria-invalid={hataliMi("telefon")} />
         </label>
         <label className="block font-medium">
-          İlçe
-          <select name="ilce" defaultValue="" className={girdi} aria-invalid={hataliMi("ilce")}>
-            <option value="">Seçin</option>
-            {firma.ilceler.map((i) => (
-              <option key={i}>{i}</option>
-            ))}
-          </select>
+          İlçe / semt
+          <input name="ilce" maxLength={60} autoComplete="address-level2" placeholder="Örn. Beşiktaş" className={girdi} aria-invalid={hataliMi("ilce")} />
         </label>
         <label className="block font-medium">
           E-posta <span className="font-normal text-tas-600">(isteğe bağlı)</span>

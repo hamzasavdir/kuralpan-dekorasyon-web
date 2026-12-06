@@ -8,9 +8,9 @@ import { gorsel } from "./gorsel";
 import { hizmetIkonlari } from "./hizmetler/ikonlar";
 
 const temel = sayfaMetadata({
-  baslik: "Kuralpan Dekorasyon | Ümraniye ve İstanbul'da ev ve iş yeri tadilatı",
+  baslik: "Kuralpan Dekorasyon | İstanbul'da ev ve iş yeri tadilatı",
   aciklama:
-    "Anahtar teslim ev tadilatı, mutfak ve banyo yenileme, dış cephe, çatı ve ticari alan tadilatı. 2007'den beri Ümraniye merkezli Kuralpan Dekorasyon'dan keşif ve yazılı teklif.",
+    "Anahtar teslim ev tadilatı, mutfak ve banyo yenileme, dış cephe, çatı ve ticari alan tadilatı. 2007'den beri İstanbul'da çalışan Kuralpan Dekorasyon'dan keşif ve yazılı teklif.",
   yol: "/",
 });
 // Ana sayfa başlığı marka ile başlar; kök şablon ("%s | Kuralpan Dekorasyon") burada uygulanmaz.
@@ -31,14 +31,14 @@ export default function Home() {
   return (
     <>
       <Hero
-        ust="Ümraniye merkezli · İstanbul ve çevresi"
+        ust="2007'den beri · İstanbul ve çevresi"
         baslik="Ev ve iş yeriniz için planlı, temiz ve zamanında tadilat"
         metin="İç mekan yenilemeden dış cephe ve çatıya, ofisten dükkâna kadar işi keşiften teslime tek ekip olarak yürütüyoruz."
-        maddeler={guvenMaddeleri}
         gorsel={gorsel("hero")}
       />
 
-      <TrustStrip maddeler={kategoriler.map((k) => k.ad)} />
+      {/* Yeni Hero maddeleri göstermiyor (M1): güven maddeleri kayan şeritte. */}
+      <TrustStrip maddeler={[...guvenMaddeleri, ...kategoriler.map((k) => k.ad)]} />
 
       <Section
         ust="Hizmetler"
