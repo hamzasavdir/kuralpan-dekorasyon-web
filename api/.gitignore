@@ -1,0 +1,4 @@
+# Gizli ayar ve çalışma verisi yayına/git e girmez
+ayar.php
+veri/*
+!veri/.htaccess
